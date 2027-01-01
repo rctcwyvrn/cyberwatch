@@ -66,3 +66,16 @@
 **User:** looks good, commit and push
 **Did:**
 - Committed and pushed the firmware plan and step 1 to `main`. Shard ID layout approved; starting step 2.
+
+## 10:45 Firmware step 2 done
+**User:** (continued from "looks good, commit and push")
+**Asked:** Is the rule that shards draw less than 100 mA until the watch starts them all right? And should I commit and push step 2? (answers pending)
+**Did:**
+- Added the `shard-id` and `slot-logic` crates with 22 tests and sidecars. Nothing is connected to hardware yet.
+- Changed the plan's power rule: a card being identified counts as 100 mA, or five approved shards could not all start.
+
+## 10:55 Power rules and Protocol Buffers approved
+**User:** commit, push, protobufs sound good, power sounds good (note this down in documentation somewhere)
+**Did:**
+- Wrote `hardware/shards/power-rules.md` and linked it from `CLAUDE.md` and the firmware plan. Committed and pushed step 2.
+- Protocol Buffers chosen for the message format; drafting the message list next.

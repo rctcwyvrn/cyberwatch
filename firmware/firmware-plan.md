@@ -39,7 +39,7 @@ A Cargo workspace in `firmware/`. Code that needs no hardware is separate, so it
 |---|---|---|
 | `shard-id` | Reading and writing the ID format below | computer |
 | `slot-logic` | Slot states, power budget, SPI turns: decides, touches no pins | computer |
-| `link` | Messages between watch and phone, from one shared definition | computer |
+| `link` | Messages between watch and phone: Protocol Buffers (decided 2027-01-01), one definition for Rust and Kotlin | computer |
 | `watch` | Pins, drivers, screens, Bluetooth, start-up | emulator, dev board, watch |
 
 Every file has one purpose and a sidecar. `firmware/shell.nix` holds the pinned tools.
@@ -72,7 +72,10 @@ One thread owns each shared thing; the others send it messages. No driver reache
 - **Off:** always disconnect first. Small slot: raise `OE_N`, close the I2C branch, then drop power. Full slot: pins high
   impedance, then drop power.
 - **Budget:** the shards' stated maximum currents add up to at most 800 mA. An unknown shard counts as its slot's maximum
-  (425 or 250 mA). A shard that does not fit stays off, and the screen says why.
+  (425 or 250 mA), an SD card as 200 mA. A shard that does not fit stays off, and the screen says why.
+- **While being identified** a card counts as 100 mA, so **a shard must stay below 100 mA until the watch starts it**. A shard may not
+  state more than its slot is sure to deliver: 382 mA in the full slot, 219 mA in a small one.
+  Both rules are explained for shard designers in `../hardware/shards/power-rules.md`.
 - **Fault:** the small slots share one fault line, so the firmware switches them off one at a time until the line clears. A faulty
   slot stays off until the card is taken out or the user retries.
 - **Before deep sleep** every slot is switched off, because the control chip would keep them on.
@@ -103,7 +106,7 @@ The watch writes it with a console command over USB. The RFID shard allows writi
 
 ## Order of work, with a review after each step
 1. **Tools:** `shell.nix`, and an empty program that starts in Espressif's emulator. **Done 2027-01-01**, results below.
-2. **`shard-id` and `slot-logic`** with tests on the computer.
+2. **`shard-id` and `slot-logic`** with tests on the computer. **Done 2027-01-01.**
 3. **Message format** for `link`, agreed together with the app.
 4. **Bluetooth status service** on an ESP32-S3 development board. The emulator is not expected to cover the radio.
 5. **Drivers and screens**, written against the datasheets; display and sensors can be tried as loose modules.
@@ -126,5 +129,4 @@ Bluetooth takes more RAM once it runs. That cannot be measured in the emulator, 
 3. Nothing about slots, sleep current or touch is proven until a watch exists.
 
 ## To decide later
-- Message format (step 3). Proposal: Protocol Buffers, because one definition file serves both Rust and Kotlin.
 - Screen design and fonts (step 5).

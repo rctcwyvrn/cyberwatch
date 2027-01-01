@@ -15,7 +15,7 @@ Design files only. Nothing is ordered, printed or measured, and there is no app 
 | `text-badge`, `oled-pair` shards | boards, caps and panel files done | order after the fit test |
 | `rfid` shard | board, cap and coil former approved | order files, after the fit test |
 | Android app, `app/app-plan.md` | plan only | message format |
-| Firmware, `firmware/firmware-plan.md` | ESP-IDF in Rust; step 1 done, an empty program runs in the emulator | step 2: shard ID and slot logic |
+| Firmware, `firmware/firmware-plan.md` | ESP-IDF in Rust; steps 1 and 2 done: runs in the emulator, shard ID and slot logic tested | step 3: message format |
 
 Update this table when a piece changes state.
 
@@ -88,6 +88,7 @@ Firmware, from `firmware/`. The first build downloads ESP-IDF; the emulator run 
 ```sh
 nix-shell --run "fw-env -c 'cd watch && cargo build --release'"
 nix-shell --run "fw-env -c ./emulator.sh"
+nix-shell --run "fw-env -c 'cargo test'"                      # shard-id and slot-logic
 ```
 
 Expected with KiCad 10.0.9: 0 errors and 0 unconnected items everywhere, plus these known warnings. Look into anything new.
@@ -117,6 +118,8 @@ KiCad's checks miss vias inside solder pads and a missing paste layer in the exp
 | Data | own SPI and I2C | shared SPI, one slot at a time; switched I2C |
 
 - Contact order, the same in every slot: DAT3 = CS, CMD = MOSI, CLK = SCK, DAT0 = MISO, DAT1 = SDA, DAT2 = SCL.
+- A shard draws less than 100 mA until the watch starts it, and at most 382 mA (full) or 219 mA (small):
+  `hardware/shards/power-rules.md`.
 - Every shard has an ID EEPROM at I2C 0x50. Shards must not use 0x15, 0x20, 0x36, 0x52, 0x68 or 0x70.
 - Pull-ups on slot signals go to that slot's switched supply, never to `+3V3`.
 - A shard with its own power source must never feed the watch's 3.3 V.
