@@ -11,8 +11,9 @@ def lug():
     return slot_box(((0, 0), (0, -1)), v0 - p.CAP_GAP - ld + 0.2, v0 + 0.1, lw - p.FIT, lz0 + p.FIT, lz1 - p.FIT)
 
 
-def build(width, length, with_lug=True):
-    """Cap for a slot at the origin that opens toward -Y, so distance V outward is -Y."""
+def build(width, length, with_lug=True, hole_at=None, post=True):
+    """Cap for a slot at the origin that opens toward -Y, so distance V outward is -Y. `hole_at` is the screw hole's
+    distance below the shard's shoulder; without `post` nothing stands in front of the hole."""
     slot = ((0, 0), (0, -1))
     half, w = width / 2 + p.CAP_FIT, p.CAP_WALL
     v0, end = p.GAP + p.WALL + p.CAP_GAP, p.SHOULDER + length + 0.3
@@ -23,9 +24,11 @@ def build(width, length, with_lug=True):
               b(v0 - 1, end, half, g0, g1),
               b(v0 - 1, end, half, p.CAP_Z0 + w, g0 - p.CAP_RAIL_T))
     # screw: boss in front of the shard, short column behind it
-    hole = p.SHOULDER + length - p.HOLE_FROM_END
-    cap = fuse(cap, cyl(0, -hole, p.CAP_Z0 + 0.2, g0 + 0.15, p.BOSS_D).common(b(0, end + 0.5, 9, -20, 20)),
-               cyl(0, -hole, g1, p.CAP_Z1, p.BOSS_D + 0.8).common(b(0, end + 0.5, 9, -20, 20)))
+    hole = p.SHOULDER + (length - p.HOLE_FROM_END if hole_at is None else hole_at)
+    columns = [cyl(0, -hole, g1, p.CAP_Z1, p.BOSS_D + 0.8)]
+    if post:
+        columns.insert(0, cyl(0, -hole, p.CAP_Z0 + 0.2, g0 + 0.15, p.BOSS_D))
+    cap = fuse(cap, *[c.common(b(0, end + 0.5, 9, -20, 20)) for c in columns])
     # latch arm: part of the wall facing the wearer, freed by two slits, carried on into the case
     a, z1 = p.ARM_W / 2, p.CAP_Z1
     root = hole - p.BOSS_D / 2 - 0.9

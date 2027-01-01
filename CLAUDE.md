@@ -13,7 +13,7 @@ Design files only. Nothing is ordered, printed or measured, and there is no firm
 | Case and standard caps, `hardware/case/` | modelled, approved | test print of the front shell and one small cap |
 | `fit-test` shard | order files ready | order in 0.6 and 0.8 mm; decides the thickness of every shard |
 | `text-badge`, `oled-pair` shards | boards, caps and panel files done | order after the fit test |
-| `rfid` shard | routed, waiting for review | cap and coil former, then order files |
+| `rfid` shard | board, cap and coil former approved | order files, after the fit test |
 | Android app, `app/app-plan.md` | plan only | message format |
 | Firmware | not started | choose ESP-IDF or Arduino |
 

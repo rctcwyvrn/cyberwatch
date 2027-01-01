@@ -1,7 +1,7 @@
 # rfid.kicad_pcb
 
 ## Function
-Board of the RFID shard. Routed 2026-12-31, waiting for review. Not ordered.
+Board of the RFID shard. Routed 2026-12-31, approved 2027-01-01. Not ordered.
 
 ## Interface
 - Card tongue plus a 26 x 54 mm body. All parts on the contact side; nine test pads on the wearer's side, named in print.

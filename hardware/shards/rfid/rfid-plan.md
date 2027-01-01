@@ -1,4 +1,4 @@
-# RFID shard: circuit plan (approved 2026-12-31; schematic approved; board routed, waiting for review)
+# RFID shard: circuit plan (approved 2026-12-31; schematic approved; routed board, cap and coil former approved 2027-01-01)
 
 Reads, writes and emulates common 13.56 MHz and 125 kHz cards, controlled from the watch and the phone app. For cards you
 own or have permission to test. Full slot, 26 x 54 mm strip, 24 x 24 mm antenna area, 125 kHz coil wound by hand.
@@ -26,7 +26,7 @@ own or have permission to test. Full slot, 26 x 54 mm strip, 24 x 24 mm antenna 
 - Tune with the 125 kHz coil fitted, because the two sit on the same spot and affect each other.
 
 ## 125 kHz
-- Coil about 345 uH and 17 ohm in series with 4.7 nF, which resonates at 125 kHz. Three capacitor positions for tuning.
+- Coil about 345 uH and 16 ohm, about 87 turns (estimate), in series with 4.7 nF, which resonates at 125 kHz. Three capacitor positions for tuning.
 - The coil sees about 63 V peak at full drive, so capacitors are rated 250 V (C415370, C0G) and the receiver divides first.
 - Series resistor position: 0 ohm gives about 233 mA peak, 10 ohm 150 mA, 22 ohm 105 mA. Start at 10 ohm.
 - 134.2 kHz animal tags work weaker, because the coil is tuned to 125 kHz: about 40 to 70 % of the current.
@@ -46,7 +46,7 @@ The firmware never runs both antennas together. The ST chip's driver may take 35
 
 ## Board
 - 4 layers: solid ground under the electronics, no planes in the antenna area. 26 mm wide, body 54 mm long (decided 2026-12-31, was 40).
-- The screw hole sits beside the electronics, never inside the antenna; 13.0 mm below the shoulder. The cap follows.
+- The screw hole sits beside the electronics, never inside the antenna; 13.0 mm below the shoulder. Its nut is glued to the board.
 - All parts are on the contact side, in an area about 23 x 28 mm above the antenna, about 77 % full. The other side has only
   about 1.5 mm of room in the cap.
 - The cap hangs about 57 mm below the case, so it swings more and pulls harder on the slot and latch than a 40 mm one.

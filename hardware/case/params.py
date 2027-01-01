@@ -78,6 +78,18 @@ OLED_GLASS_Z = -6.05                                       # front of the glass
 HOLDER_Z0, HOLDER_Z1, HOLDER_HALF = -6.3, 0.5, 13.05
 HOLDER_LEG, HOLDER_LEG_W, HOLDER_LEG_Z1 = 12.0, 14.9, 0.7  # legs beside the connectors, up to the case wall
 
+# RFID shard: cap, former for the 125 kHz coil, and the tool for winding it. Sizes named HALF, CORE and OPEN are half widths.
+RFID_LEN, RFID_HOLE, RFID_COIL_AT = 54.0, 13.0, 41.0       # body length; screw hole and loop centre below the shoulder
+RFID_FACE, RFID_FLAT = -2.0, 5.4                           # front of the low part, V where the slope starts
+NUT_D, NUT_T = 4.62, 1.6                                   # M2 nut across its corners, glued to the contact side
+FORMER_HALF, FORMER_CORE, FORMER_OPEN, FORMER_R = 11.9, 9.7, 8.7, 2.0   # flanges, core, opening, corner radius
+FORMER_FLANGE, FORMER_WIND = 0.6, 1.4                      # flange thickness, height of the winding
+FORMER_STEP, FORMER_FIT = 0.5, 0.1                         # collar that centres the lid
+FORMER_SLIT, FORMER_SLIT_X = 0.8, (-4.85, -1.05)           # wire exits, in line with TP10 and TP11
+COIL_DEPTH = 1.6                                           # wound depth for about 87 turns of 0.1 mm wire (estimate)
+HANDLE_HALF, HANDLE_T, HANDLE_FIT, HANDLE_SHORT = 11.7, 3.0, 0.15, 0.3
+HANDLE_PLUG_R, HANDLE_BOLT, HANDLE_SLOT = 1.0, 3.3, 1.4
+
 # Derived
 SHOULDER = SHARD_TONGUE - SHARD_IN
 IN_X = BOARD_X + GAP

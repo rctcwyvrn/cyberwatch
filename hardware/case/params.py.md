@@ -10,6 +10,7 @@ The only place case dimensions are set, for the five-slot board.
 - `SLOTS`: per socket, where its centre line meets the board edge, the outward direction, shard width and length outside.
 
 - `LED_*`, `OLED_*`, `HOLDER_*`: the windowed caps, measured along the shard from the tip of its tongue.
+- `RFID_*`, `NUT_*`, `FORMER_*`, `COIL_DEPTH`, `HANDLE_*`: the RFID cap, its nut, the coil former and the winding tool.
 
 ## Implementation
 - USB height 3.26 (HRO drawing), battery plug 5.5 (JST ePH), display 9.3 (Waveshare).

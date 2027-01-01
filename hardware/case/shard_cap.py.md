@@ -5,7 +5,8 @@ Printed cap that holds a shard and clicks into the case. One design, two sizes: 
 
 ## Interface
 - `make(slot)` returns the cap for one of `params.SLOTS`, in assembled position.
-- `build(width, length, with_lug=True)`, `lug()` and `seat(shape, slot)` are used by `cap_led`, `cap_oled` and `oled_holder`.
+- `build(width, length, with_lug=True, hole_at=None, post=True)`, `lug()` and `seat(shape, slot)` are used by the special caps and
+  `oled_holder`. `hole_at` moves the screw hole to a distance below the shoulder; `post=False` leaves out the post in front of it.
 - Slide the shard in from the open end, then fit one M2 x 6 screw from the wearer's side.
 - Press the ridge on the wearer's side to release the cap from the case.
 
@@ -18,6 +19,7 @@ Printed cap that holds a shard and clicks into the case. One design, two sizes: 
 - Print standing on the closed end. The latch then bends across the layers: about 1 % on the small cap (estimate).
 
 ## Assertions
-- Fits shards up to 0.9 mm thick, with the 2.2 mm hole 2.1 mm from the outer end.
+- Fits shards up to 0.9 mm thick, with the 2.2 mm hole 2.1 mm from the outer end unless `hole_at` says otherwise.
+- A hole further in needs `post=False`, or parts hit the post while the shard slides in.
 - Shards keep parts out of the outer 1.3 mm at each side and within 2.6 mm of the hole.
 - The same small cap fits all four small slots, so `GAP` and `GAP_BOTTOM` stay equal.

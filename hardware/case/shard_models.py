@@ -1,9 +1,10 @@
-"""The two display shards as solids, in the caps' position (slot at the origin, outward is -Y). The boards come from
-KiCad; lights, connectors, glass and cables have no 3D model, so they are plain shapes from the makers' drawings."""
+"""The shards that have their own caps as solids, in the caps' position (slot at the origin, outward is -Y). The boards
+come from KiCad; lights, connectors, glass, cables, the nut and the coil are plain shapes."""
 import subprocess
 import FreeCAD as App, Part
+import coil_former
 import params as p
-from shapes import box, fuse
+from shapes import box, cyl, fuse
 
 FACE = p.SHARD_Z                                                     # contact side of the board, toward the viewer
 
@@ -23,6 +24,12 @@ def _board(name):
 def led():
     y = lambda w: p.SHARD_IN - w
     return {"board": _board("text-badge"), "lights": box(-6.25, 6.25, y(33.0), y(24.1), FACE - 0.3, FACE)}
+
+
+def rfid():
+    """Board with the glued nut, and the coil on its former."""
+    return {"board": _board("rfid"), "nut": cyl(0, -(p.SHOULDER + p.RFID_HOLE), FACE - p.NUT_T, FACE, p.NUT_D),
+            "former_base": coil_former.base(), "former_lid": coil_former.lid(), "coil": coil_former.winding()}
 
 
 def oled():

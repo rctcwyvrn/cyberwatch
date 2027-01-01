@@ -24,7 +24,7 @@ microSD sockets, so an ordinary SD card fits too. Inspired by the original
 |---|---|---|---|
 | `text-badge` | small | Scrolling text on 144 red LEDs | board and cap designed |
 | `oled-pair` | full | Two small OLED displays | board and cap designed |
-| `rfid` | full | Reads, writes and emulates 13.56 MHz and 125 kHz cards | board routed, cap not designed |
+| `rfid` | full | Reads, writes and emulates 13.56 MHz and 125 kHz cards | board and cap designed |
 | `fit-test` | full | Bare board that shows which thickness fits the slot | ready to order |
 
 Use the RFID shard only with cards and readers you own or have permission to test.
