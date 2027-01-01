@@ -7,6 +7,7 @@ app (Kotlin).
 - **One Bluetooth service with three characteristics:** `request` (phone writes), `reply` and `event` (watch notifies). This replaces the
   four services in `app-plan.md`: what a message is about is in the message, so a new function needs no new Bluetooth service.
 - **Encrypted only.** All three need a phone paired with the code shown on the watch. Unpaired phones see only the watch's name.
+  The characteristics' identifiers are in `watch/src/bluetooth.rs.md`.
 - **Long messages are split.** Each Bluetooth packet starts with one byte: bit 7 "last piece", bits 0 to 6 a counter from 0. A wrong
   counter drops the message. Largest message: 512 bytes. Anything larger will be a file transfer, added later.
 - **One request at a time.** The phone waits for the reply before the next request. After 5 seconds it may assume the request failed.
@@ -30,12 +31,16 @@ Every request carries a number, and its reply carries the same one. The reply is
 | `Status` | The battery changed by 1 %, or charging started or stopped |
 | `Slot` | A slot changed state |
 
+Right after pairing, the watch sends all five `Slot`s and the `Status` once.
+
 | Part | Fields |
 |---|---|
 | `Status` | Battery in %, battery voltage in mV, charging state, time set or not, power used by shards in mA, all five `Slot`s |
 | `Slot` | Which slot, state (empty, identifying, running, switched off, refused, fault), reason if refused, shard ID if known |
 | `Settings` | Screen brightness, seconds until the screen goes dark, 24-hour clock, watch name |
 | `Error` | Code (unknown request, bad value, wrong slot state, not supported by this shard, busy, internal) and a short text for the log |
+
+Which values are refused, and with which code, is in `remote/src/answer.rs.md` and `remote/src/settings.rs.md`.
 
 ## Rules for changes
 - Field numbers are never reused, and a removed field is marked `reserved`. Old and new versions then ignore what they do not know.

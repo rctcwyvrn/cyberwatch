@@ -6,7 +6,7 @@ microSD sockets, so an ordinary SD card fits too. Inspired by the original
 
 ![Renders of the watch and its case](hardware/case/out/previews.png)
 
-**Status: design only.** Nothing has been ordered, printed or tested yet, and there is no firmware or app code.
+**Status: design only.** Nothing has been ordered, printed or tested yet. The firmware has only run in an emulator, and there is no app code.
 
 ## The watch
 

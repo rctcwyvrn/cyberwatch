@@ -1,13 +1,14 @@
 # emulator.sh
 
 ## Function
-Starts the built firmware in Espressif's emulator and says whether it got ready.
+Builds the firmware without its radio, starts it in Espressif's emulator, and says whether it got ready.
 
 ## Interface
-`./emulator.sh [seconds]` inside `fw-env`, after a release build. Prints the serial output. Exit code 0 only if the line
+`./emulator.sh [seconds]` inside `fw-env`. Prints the serial output. Exit code 0 only if the line
 `cyberwatch ready` appears in time and nothing panicked before it.
 
 ## Implementation
+- It leaves the build without radio in `target/`. Run `cargo build --release` in `watch/` again before putting firmware on a board.
 - Uses the bootloader from this build and our own partition table, as on the watch.
 - Gives the emulated chip an eFuse image that says it has its factory calibration, as real ones do. With blank eFuses, ESP-IDF
   calibrates the analog converter before `main` and waits forever, because the emulator has no such converter.

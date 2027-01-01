@@ -10,10 +10,20 @@ publish = false
 name = "watch"
 harness = false   # tests cannot run on the chip; testable code lives in the other crates
 
+[features]
+default = ["radio"]
+# Off for the emulator, which has no radio: the watch then checks itself instead of starting Bluetooth.
+radio = ["dep:esp32-nimble"]
+
 [dependencies]
 anyhow = "1"
 log = "0.4"
 esp-idf-svc = "0.54"
+esp32-nimble = { version = "0.14", optional = true }
+link = { path = "../link" }
+remote = { path = "../remote" }
+shard-id = { path = "../shard-id" }
+slot-logic = { path = "../slot-logic" }
 
 [lints.rust]
 linker_messages = "allow"   # ldproxy prints a line on every build

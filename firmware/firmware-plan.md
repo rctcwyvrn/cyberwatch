@@ -32,7 +32,7 @@ is missing, we call ESP-IDF's C functions directly.
   clock and the full slot's card switch can wake it from both.
 
 ## Layout
-A Cargo workspace in `firmware/`. Code that needs no hardware is separate, so its tests run on a computer. Those three crates are
+A Cargo workspace in `firmware/`. Code that needs no hardware is separate, so its tests run on a computer. Those four crates are
 `no_std`, so they would also work with `esp-hal` if we ever switch; only `watch` depends on ESP-IDF.
 
 | Crate | Contents | Tested on |
@@ -40,6 +40,7 @@ A Cargo workspace in `firmware/`. Code that needs no hardware is separate, so it
 | `shard-id` | Reading and writing the ID format below | computer |
 | `slot-logic` | Slot states, power budget, SPI turns: decides, touches no pins | computer |
 | `link` | Messages between watch and phone: Protocol Buffers (decided 2027-01-01), one definition for Rust and Kotlin | computer |
+| `remote` | What a phone may ask, the answers, and events; works on a `Watch` trait with a made-up watch for tests | computer |
 | `watch` | Pins, drivers, screens, Bluetooth, start-up | emulator, dev board, watch |
 
 Every file has one purpose and a sidecar. `firmware/shell.nix` holds the pinned tools.
@@ -108,11 +109,20 @@ The watch writes it with a console command over USB. The RFID shard allows writi
 1. **Tools:** `shell.nix`, and an empty program that starts in Espressif's emulator. **Done 2027-01-01**, results below.
 2. **`shard-id` and `slot-logic`** with tests on the computer. **Done 2027-01-01.**
 3. **Message format** for `link`, see `message-plan.md`. **Done 2027-01-01.**
-4. **Bluetooth status service** on an ESP32-S3 development board. The emulator is not expected to cover the radio.
+4. **Bluetooth status service.** Request handling **done 2027-01-01**, with a made-up watch behind it. The radio part is written and compiles
+   but has never run: that needs an ESP32-S3 development board.
 5. **Drivers and screens**, written against the datasheets; display and sensors can be tried as loose modules.
 6. **On the watch:** the start-up and power-off order is measured before any shard is plugged in.
 
 Steps 1 to 3 need nothing bought.
+
+### To try on the development board (step 4)
+1. Pair with nRF Connect on a phone: the code in the serial log is asked for, a wrong code is refused.
+2. Before pairing, writing to `request` is refused and nothing is notified.
+3. Send `Hello` and `GetStatus`, get replies and the first six events.
+4. Disconnect and reconnect without a new code, also after a restart of the board.
+5. Stay connected without pairing: disconnected after 60 seconds.
+6. Note free RAM with Bluetooth on, and the unused stack logged when the phone leaves.
 
 ## Measured in step 1 (emulator, 2027-01-01)
 | | Empty program | With Bluetooth linked in |
@@ -121,6 +131,7 @@ Steps 1 to 3 need nothing bought.
 | Free RAM at start | 365 KB | about 332 KB (calculated from the sections) |
 
 Bluetooth takes more RAM once it runs. That cannot be measured in the emulator, which has no radio, so it waits for step 4.
+The service with its request handling makes the firmware 0.80 MB (built 2027-01-01).
 
 ## Risks
 1. The first build downloads ESP-IDF, its C compiler and Python packages, which Nix does not pin. It works on NixOS (step 1), but a later

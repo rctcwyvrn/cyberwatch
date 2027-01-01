@@ -15,7 +15,7 @@ Design files only. Nothing is ordered, printed or measured, and there is no app 
 | `text-badge`, `oled-pair` shards | boards, caps and panel files done | order after the fit test |
 | `rfid` shard | board, cap and coil former approved | order files, after the fit test |
 | Android app, `app/app-plan.md` | plan only; message format done in `firmware/link/` | app with screens 1 to 3 |
-| Firmware, `firmware/firmware-plan.md` | ESP-IDF in Rust; steps 1 to 3 done: runs in the emulator; shard ID, slot logic and phone messages tested | step 4: Bluetooth, needs an ESP32-S3 development board |
+| Firmware, `firmware/firmware-plan.md` | ESP-IDF in Rust; steps 1 to 3 done, step 4 half: requests from the phone are answered with a made-up watch; the Bluetooth part only compiles | try Bluetooth on an ESP32-S3 development board |
 
 Update this table when a piece changes state.
 
@@ -88,7 +88,7 @@ Firmware, from `firmware/`. The first build downloads ESP-IDF; the emulator run 
 ```sh
 nix-shell --run "fw-env -c 'cd watch && cargo build --release'"
 nix-shell --run "fw-env -c ./emulator.sh"
-nix-shell --run "fw-env -c 'cargo test'"                      # link, shard-id and slot-logic
+nix-shell --run "fw-env -c 'cargo test'"                      # link, remote, shard-id and slot-logic
 ```
 
 Expected with KiCad 10.0.9: 0 errors and 0 unconnected items everywhere, plus these known warnings. Look into anything new.

@@ -98,3 +98,14 @@
 **User:** i have one but i need to find it. commit and push, then start working on the parts that dont need it, mocking as necessary
 **Did:**
 - Committed and pushed step 3. Starting the request handling and the Bluetooth service, with a made-up watch behind them.
+
+## 12:30 Step 4: request handling and Bluetooth service
+**Did:**
+- New crate `remote` (requests, answers, events, made-up watch; 13 tests) and, in `watch`, the Bluetooth service, which so far only compiles.
+- The emulator run now builds without the radio and checks four requests. It uncovered a stack overflow in the new phone thread: stack raised to 24 KB, end-of-stack trap turned on.
+
+## 13:00 Commit step 4, plan step 5
+**User:** yes
+**Asked:** "Want me to commit step 4 and push it to `main` on the public GitHub repo, then write the step 5 plan for your review?" Answer: yes
+**Did:**
+- Committed and pushed step 4. Writing the plan for drivers and screens.

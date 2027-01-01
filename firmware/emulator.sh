@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start the built firmware in Espressif's emulator. Succeeds when the watch reports that it is ready.
-# Run inside fw-env, after `cargo build --release` in watch/: ./emulator.sh [seconds]
+# Builds without the radio, which the emulator does not have. Run inside fw-env: ./emulator.sh [seconds]
 set -euo pipefail
 cd "$(dirname "$0")"
 out=target/xtensa-esp32s3-espidf/release
@@ -9,6 +9,7 @@ efuse=emulator-efuse.bin
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
 
+(cd watch && cargo build --release --no-default-features)
 espflash save-image --chip esp32s3 --flash-size 8mb --merge --bootloader "$out/bootloader.bin" \
   --partition-table watch/partitions.csv "$out/watch" "$image" >/dev/null
 # One-time memory as on a real chip: revision 0.3, and factory calibration present (BLK_VERSION_MAJOR = 1). Without the
