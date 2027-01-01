@@ -1,0 +1,14 @@
+# KiCad: local snapshots (nested git repos), locks, per-user view state
+.history/
+*.lck
+*.kicad_prl
+fp-info-cache
+
+# FreeCAD automatic backups
+*.FCBak
+
+# Python
+__pycache__/
+
+# Claude Code per-machine settings
+.claude/settings.local.json

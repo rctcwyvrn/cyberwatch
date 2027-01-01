@@ -1,0 +1,200 @@
+(footprint "Shard_Body_26x25mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Board outline of a 26 x 25 mm full-slot shard body with a 2.2 mm hole for the cap M2 screw. Place at the same origin and rotation as Shard_microSD_Tongue_L16mm; the two outlines join at the shoulders")
+	(property "Reference" "REF**"
+		(at -0.65 36.3 0)
+		(layer "F.SilkS")
+		(uuid "3ca1bf4b-5ba1-498d-a320-b612b101d20f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Shard_Body_26x25mm"
+		(at -0.65 41.5 0)
+		(layer "F.Fab")
+		(uuid "ce6baead-723d-437a-b61e-591440cc14a4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "25df848d-8234-473a-9a51-4b9b60679e6a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fe7f8621-2c9b-4518-a36f-88d077539ec7")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.9 37.65)
+		(end 0.6 40.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "2a0b6639-ed31-4a4e-a213-23fd665fe73e")
+	)
+	(fp_circle
+		(center -2.3 38.9)
+		(end -2.15 38.9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "f0c610fb-1de0-45bd-9dbf-2b3ef63bec6d")
+	)
+	(fp_line
+		(start -13.65 18)
+		(end -13.65 39)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "47c15b5b-f2c4-45bb-aaaf-decf0b95fcdd")
+	)
+	(fp_line
+		(start -11.65 41)
+		(end 10.35 41)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "b3ca0c5b-cffb-49e7-b010-071434b93f53")
+	)
+	(fp_line
+		(start -7.15 16)
+		(end -11.65 16)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "2698d67f-a77e-4afe-8b74-5ead2d70a06c")
+	)
+	(fp_line
+		(start 10.35 16)
+		(end 5.85 16)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "597b4fdf-f1ea-4056-9a2f-07e3f469d826")
+	)
+	(fp_line
+		(start 12.35 39)
+		(end 12.35 18)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "cb4b1765-5a85-4e1e-a797-908cad71e895")
+	)
+	(fp_arc
+		(start -13.65 18)
+		(mid -13.064214 16.585786)
+		(end -11.65 16)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "2e36c580-560c-48d3-90b2-2936f7c961ba")
+	)
+	(fp_arc
+		(start -11.65 41)
+		(mid -13.064214 40.414214)
+		(end -13.65 39)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "304b4d88-7f76-40f3-bf06-a27d2ae361ef")
+	)
+	(fp_arc
+		(start 10.35 16)
+		(mid 11.764214 16.585786)
+		(end 12.35 18)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "19db281d-d555-4428-b1cf-5c081e9b7115")
+	)
+	(fp_arc
+		(start 12.35 39)
+		(mid 11.764214 40.414214)
+		(end 10.35 41)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "6a9c4e6e-714a-446a-ab61-c8d7e20fb059")
+	)
+	(fp_rect
+		(start -2.25 37.3)
+		(end 0.95 40.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f7bf65ec-524f-4ed0-ad4a-0e7ba55b2a7d")
+	)
+	(fp_poly
+		(pts
+			(xy -1.75 38.35) (xy -1.2 37.8) (xy 0.45 37.8) (xy 0.45 40) (xy -1.75 40)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "d726e4d6-67eb-4d15-9391-e087c0b559a3")
+	)
+	(pad "" np_thru_hole circle
+		(at -0.65 38.9)
+		(size 2.2 2.2)
+		(drill 2.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "d0a562c1-c6ed-44e9-8e64-c3b54d6b942f")
+	)
+	(embedded_fonts no)
+)

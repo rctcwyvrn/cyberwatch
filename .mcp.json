@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "konnect": { "type": "stdio", "command": "konnect", "args": [] }
+  }
+}

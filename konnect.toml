@@ -1,0 +1,2 @@
+# Lets Konnect reach a running KiCad (its default Linux API socket).
+ipc_address = "ipc:///tmp/kicad/api.sock"
