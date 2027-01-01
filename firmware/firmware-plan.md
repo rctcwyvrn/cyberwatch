@@ -66,7 +66,7 @@ One thread owns each shared thing; the others send it messages. No driver reache
 5. Look for shards, one slot at a time.
 
 ## Slots
-`empty -> powering -> identifying -> running`, or `unknown` or `fault`.
+`empty -> identifying -> running`, or `refused`, `switched off` (by the user) or `fault`.
 
 - **On:** check the power budget, switch on, wait, connect I2C, read the ID. No answer at 0x50: try it as an SD card.
 - **Off:** always disconnect first. Small slot: raise `OE_N`, close the I2C branch, then drop power. Full slot: pins high
@@ -107,7 +107,7 @@ The watch writes it with a console command over USB. The RFID shard allows writi
 ## Order of work, with a review after each step
 1. **Tools:** `shell.nix`, and an empty program that starts in Espressif's emulator. **Done 2027-01-01**, results below.
 2. **`shard-id` and `slot-logic`** with tests on the computer. **Done 2027-01-01.**
-3. **Message format** for `link`, agreed together with the app.
+3. **Message format** for `link`, see `message-plan.md`. **Done 2027-01-01.**
 4. **Bluetooth status service** on an ESP32-S3 development board. The emulator is not expected to cover the radio.
 5. **Drivers and screens**, written against the datasheets; display and sensors can be tried as loose modules.
 6. **On the watch:** the start-up and power-off order is measured before any shard is plugged in.

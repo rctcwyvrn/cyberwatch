@@ -52,6 +52,7 @@ let
     name = "fw-env";
     targetPkgs = p: [ rust-esp qemu-esp ] ++ (with p; [
       espflash ldproxy
+      protobuf   # makes the code for the messages in link/
       # what ESP-IDF's installer and build expect to find
       git cacert gcc gnumake cmake ninja pkg-config python3 flex bison gperf
       zlib libxml2 openssl libffi libusb1 ncurses stdenv.cc.cc.lib

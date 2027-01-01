@@ -79,3 +79,22 @@
 **Did:**
 - Wrote `hardware/shards/power-rules.md` and linked it from `CLAUDE.md` and the firmware plan. Committed and pushed step 2.
 - Protocol Buffers chosen for the message format; drafting the message list next.
+
+## 11:00 Message list
+**User:** (continued from "commit, push, protobufs sound good")
+**Asked:** Is anything missing from the first set of messages, or should I build it as written? (answer pending)
+**Did:**
+- Step 2 and the power rules are on GitHub (`06d9af7`). Wrote `firmware/message-plan.md`; not committed.
+- Proposed one Bluetooth service instead of four, and `micropb` for the Rust side.
+
+## 11:20 Firmware step 3 done
+**User:** sounds good, continue
+**Asked:** Do you have an ESP32-S3 development board, or will you order one? And should I commit and push step 3? (answers pending)
+**Did:**
+- Added the `link` crate: `cyberwatch.proto`, packet splitting and joining, 10 tests, among them a byte comparison with `protoc`.
+- Added "switched off by the user" to `slot-logic`; updated the app, message and firmware plans.
+
+## 11:30 Step 4 without a board
+**User:** i have one but i need to find it. commit and push, then start working on the parts that dont need it, mocking as necessary
+**Did:**
+- Committed and pushed step 3. Starting the request handling and the Bluetooth service, with a made-up watch behind them.

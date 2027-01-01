@@ -1,0 +1,13 @@
+[package]
+name = "link"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[dependencies]
+heapless = "0.9"
+micropb = { version = "0.8", default-features = false, features = ["encode", "decode", "nesting-limit", "container-heapless-0-9"] }
+
+[build-dependencies]
+micropb-gen = "0.8"

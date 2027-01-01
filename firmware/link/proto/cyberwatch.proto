@@ -1,0 +1,161 @@
+// Messages between the watch and the phone. Used by both sides; see message-plan.md.
+// Never reuse a field number. Mark removed ones `reserved`. Every enum has 0 for "unknown".
+syntax = "proto3";
+package cyberwatch;
+
+// ---- Phone to watch ----
+
+message Request {
+  uint32 id = 1;  // the reply carries the same number
+  oneof body {
+    Hello hello = 2;
+    GetStatus get_status = 3;
+    SetTime set_time = 4;
+    GetSettings get_settings = 5;
+    Settings set_settings = 6;  // only the fields to change
+    SetSlotPower set_slot_power = 7;
+    ShowText show_text = 8;
+    ClearText clear_text = 9;
+  }
+}
+
+message Hello { uint32 protocol_version = 1; }
+message GetStatus {}
+message GetSettings {}
+
+message SetTime {
+  uint32 utc_seconds = 1;          // since 1970; good until 2106
+  sint32 local_offset_minutes = 2;
+}
+
+message SetSlotPower {
+  SlotId slot = 1;
+  bool on = 2;
+}
+
+message ShowText {
+  SlotId slot = 1;
+  Screen screen = 2;
+  string text = 3;                 // up to 200 bytes
+  uint32 scroll_speed = 4;         // pixels per second, 0 = stands still
+  uint32 brightness_percent = 5;
+}
+
+message ClearText { SlotId slot = 1; }
+
+// ---- Watch to phone ----
+
+message Reply {
+  uint32 id = 1;
+  oneof body {
+    Ok ok = 2;
+    Error error = 3;
+    HelloReply hello = 4;
+    Status status = 5;
+    Settings settings = 6;
+  }
+}
+
+message Ok {}
+
+message Error {
+  ErrorCode code = 1;
+  string text = 2;                 // for the log, up to 64 bytes
+}
+
+message HelloReply {
+  uint32 protocol_version = 1;
+  string firmware_version = 2;     // up to 24 bytes
+  string watch_name = 3;           // up to 20 bytes
+}
+
+// Sent without a request.
+message Event {
+  oneof body {
+    Status status = 1;
+    SlotStatus slot = 2;
+  }
+}
+
+// ---- Parts ----
+
+message Status {
+  uint32 battery_percent = 1;
+  uint32 battery_mv = 2;
+  Charging charging = 3;
+  bool time_is_set = 4;
+  uint32 shards_ma = 5;
+  repeated SlotStatus slots = 6;   // all five
+}
+
+message SlotStatus {
+  SlotId slot = 1;
+  SlotState state = 2;
+  Refusal refusal = 3;             // only when refused
+  ShardInfo shard = 4;             // only when known
+}
+
+message ShardInfo {
+  uint32 kind = 1;                 // the number in the shard's ID chip
+  uint32 revision = 2;
+  uint32 serial = 3;
+  uint32 max_ma = 4;
+  string name = 5;                 // up to 16 bytes
+}
+
+message Settings {
+  optional uint32 brightness_percent = 1;
+  optional uint32 screen_off_seconds = 2;  // 0 = never
+  optional bool clock_24h = 3;
+  optional string watch_name = 4;          // up to 20 bytes
+}
+
+enum SlotId {
+  SLOT_ID_UNKNOWN = 0;
+  SLOT_ID_FULL = 1;
+  SLOT_ID_SMALL1 = 2;
+  SLOT_ID_SMALL2 = 3;
+  SLOT_ID_SMALL3 = 4;
+  SLOT_ID_SMALL4 = 5;
+}
+
+enum Screen {
+  SCREEN_UNKNOWN = 0;              // the shard's only screen
+  SCREEN_LEFT = 1;
+  SCREEN_RIGHT = 2;
+}
+
+enum SlotState {
+  SLOT_STATE_UNKNOWN = 0;
+  SLOT_STATE_EMPTY = 1;
+  SLOT_STATE_IDENTIFYING = 2;
+  SLOT_STATE_RUNNING = 3;
+  SLOT_STATE_SWITCHED_OFF = 4;
+  SLOT_STATE_REFUSED = 5;
+  SLOT_STATE_FAULT = 6;
+}
+
+enum Refusal {
+  REFUSAL_UNKNOWN = 0;
+  REFUSAL_BUDGET = 1;
+  REFUSAL_TOO_MUCH_FOR_SLOT = 2;
+  REFUSAL_NEEDS_FULL_SLOT = 3;
+}
+
+enum Charging {
+  CHARGING_UNKNOWN = 0;
+  CHARGING_ON_BATTERY = 1;
+  CHARGING_CHARGING = 2;
+  CHARGING_FULL = 3;
+  CHARGING_FAULT = 4;
+}
+
+enum ErrorCode {
+  ERROR_CODE_UNKNOWN = 0;
+  ERROR_CODE_UNKNOWN_REQUEST = 1;
+  ERROR_CODE_BAD_VALUE = 2;
+  ERROR_CODE_WRONG_SLOT_STATE = 3;
+  ERROR_CODE_NOT_SUPPORTED = 4;
+  ERROR_CODE_BUSY = 5;
+  ERROR_CODE_INTERNAL = 6;
+}

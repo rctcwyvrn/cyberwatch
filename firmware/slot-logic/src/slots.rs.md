@@ -5,12 +5,13 @@ name: Slots
 The state of each slot and the decision after each event.
 
 ```rust-sig
-pub enum State { Empty, Identifying, Running, Refused(Refusal), Fault }
+pub enum State { Empty, Identifying, Running, Refused(Refusal), SwitchedOff, Fault }
 pub enum Action { Nothing, SwitchOn, SwitchOff }
 pub fn card_in(&mut self, slot: Slot) -> Action
 pub fn card_out(&mut self, slot: Slot) -> Action
 pub fn identified(&mut self, slot: Slot, found: Found) -> Action
 pub fn fault(&mut self, slot: Slot) -> Action
+pub fn switch_off(&mut self, slot: Slot) -> Action
 pub fn retry(&mut self, slot: Slot) -> Action
 ```
 

@@ -15,6 +15,8 @@ pub enum State {
     Running,
     /// Has a card but no power.
     Refused(Refusal),
+    /// Has a card but no power, because the user said so.
+    SwitchedOff,
     Fault,
 }
 
@@ -102,9 +104,14 @@ impl Slots {
         if self.has_power(slot) { self.stop(slot, State::Fault) } else { Action::Nothing }
     }
 
-    /// The user wants to try a refused or faulty card again.
+    /// The user switches a card off. It stays off until `retry` or until it is taken out.
+    pub fn switch_off(&mut self, slot: Slot) -> Action {
+        if self.state(slot) == State::Empty { Action::Nothing } else { self.stop(slot, State::SwitchedOff) }
+    }
+
+    /// The user switches a card on again after `switch_off`, a refusal or a fault.
     pub fn retry(&mut self, slot: Slot) -> Action {
-        if matches!(self.state(slot), State::Refused(_) | State::Fault) {
+        if matches!(self.state(slot), State::Refused(_) | State::SwitchedOff | State::Fault) {
             self.state[slot.index()] = State::Empty;
         }
         self.card_in(slot)
@@ -194,6 +201,18 @@ mod tests {
     }
 
     #[test]
+    fn a_card_switched_off_by_the_user_stays_off() {
+        let mut s = Slots::default();
+        assert_eq!(s.switch_off(Slot::Full), Action::Nothing);
+        assert_eq!(s.state(Slot::Full), State::Empty);
+        insert(&mut s, Slot::Full, &shard(300, false));
+        assert_eq!(s.switch_off(Slot::Full), Action::SwitchOff);
+        assert_eq!(s.card_in(Slot::Full), Action::Nothing);
+        assert_eq!((s.state(Slot::Full), s.used_ma()), (State::SwitchedOff, 0));
+        assert_eq!(s.retry(Slot::Full), Action::SwitchOn);
+    }
+
+    #[test]
     fn a_late_answer_for_a_removed_card_is_ignored() {
         let mut s = Slots::default();
         assert_eq!(s.card_in(Slot::Small1), Action::SwitchOn);
@@ -210,12 +229,13 @@ mod tests {
         for _ in 0..200_000 {
             let slot = Slot::ALL[random(5) as usize];
             let id = shard(1 + random(450) as u16, random(4) == 0);
-            let action = match random(7) {
+            let action = match random(8) {
                 0 | 1 => s.card_in(slot),
                 2 => s.card_out(slot),
                 3 => s.identified(slot, Found::Shard(&id)),
                 4 => s.identified(slot, if random(2) == 0 { Found::SdCard } else { Found::Unknown }),
                 5 => s.fault(slot),
+                6 => s.switch_off(slot),
                 _ => s.retry(slot),
             };
             match action {

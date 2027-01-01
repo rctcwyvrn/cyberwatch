@@ -7,13 +7,10 @@ Goal: use an Android phone as the controller for the watch and its shards.
 - **Bluetooth Low Energy** for finding the watch, control, status and small results.
 - **Wi-Fi** only for large transfers such as captures and firmware files, started over Bluetooth.
 
-## Bluetooth services
-| Service | Contents |
-|---|---|
-| Watch | Battery, time, screen, buttons, settings |
-| Shard | ID and version from the shard's EEPROM, power on/off, current limit fault |
-| Commands | Numbered requests and replies, with progress and cancel |
-| Files | Small captures and card dumps, resumable |
+## Bluetooth
+One service with three characteristics: `request`, `reply` and `event` (decided 2027-01-01, replaces four separate services). The messages
+are Protocol Buffers, defined in `../firmware/link/proto/cyberwatch.proto`; the app generates its Kotlin code from that file. How they are
+split into packets, and the list of messages, is in `../firmware/message-plan.md`. Files and captures come later.
 
 ## Screens
 1. Pair and connect. 2. Watch status and settings. 3. Remote control of the watch screen.
@@ -24,7 +21,7 @@ Goal: use an Android phone as the controller for the watch and its shards.
 - Voltage output and card emulation need a clear on-screen confirmation, and stop if the phone disconnects.
 
 ## Order of work
-1. Message format, written once and used by both sides. 2. Watch firmware that answers status requests, tested on an
+1. Message format, written once and used by both sides (done 2027-01-01). 2. Watch firmware that answers status requests, tested on an
 ESP32-S3 development board before the watch arrives. 3. App with screens 1 to 3. 4. Shard pages.
 
 ## To decide
