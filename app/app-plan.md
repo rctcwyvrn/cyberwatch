@@ -28,4 +28,5 @@ Goal: use an Android phone as the controller for the watch and its shards.
 ESP32-S3 development board before the watch arrives. 3. App with screens 1 to 3. 4. Shard pages.
 
 ## To decide
-- How firmware is built (ESP-IDF or Arduino), the oldest Android version, how files are named and exported.
+- The oldest Android version, how files are named and exported.
+- Decided 2027-01-01: the firmware is ESP-IDF in Rust, see `../firmware/firmware-plan.md`.

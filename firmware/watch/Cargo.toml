@@ -1,0 +1,22 @@
+[package]
+name = "watch"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+build = "build.rs"
+publish = false
+
+[[bin]]
+name = "watch"
+harness = false   # tests cannot run on the chip; testable code lives in the other crates
+
+[dependencies]
+anyhow = "1"
+log = "0.4"
+esp-idf-svc = "0.54"
+
+[lints.rust]
+linker_messages = "allow"   # ldproxy prints a line on every build
+
+[build-dependencies]
+embuild = { version = "0.33", features = ["espidf"] }

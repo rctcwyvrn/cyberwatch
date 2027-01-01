@@ -1,0 +1,10 @@
+[workspace]
+resolver = "3"
+members = ["watch"]
+
+[profile.release]
+opt-level = "s"
+
+[profile.dev]
+opt-level = "z"   # an unoptimised build is too big and too slow for the watch
+debug = true

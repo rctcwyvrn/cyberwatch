@@ -35,3 +35,34 @@
 **Asked:** ESP-IDF or Arduino for the firmware? (still open; the "yes" was taken as the answer to the commit question)
 **Did:**
 - Scanned the changes for private details, then committed to `main` and pushed.
+
+## 10:25 Firmware plan
+**User:** ESP-IDF, use rust if possible
+**Asked:** Do you approve this firmware plan, so I can start with step 1, the tools and a first program in the emulator? (answer pending)
+**Did:**
+- Rust on ESP-IDF is possible; wrote `firmware/firmware-plan.md` and updated `CLAUDE.md` and `app/app-plan.md`. No code yet.
+- Found that the full slot and the small slots must share one SPI controller, and that idle Bluetooth costs about 3.3 mA without a 32 kHz crystal.
+
+## 10:32 Why ESP-IDF and not esp-hal
+**User:** why the idf and not the hal?
+**Asked:** Should I stay with ESP-IDF and start step 1, or rewrite the plan for `esp-hal`? (answer pending)
+**Did:**
+- Explained: sleep with Bluetooth connected is the deciding point; `esp-hal` wins on official support and a simpler build.
+- Proposed keeping the three hardware-free crates `no_std`, so a later switch stays possible.
+
+## 10:36 Stay with ESP-IDF
+**User:** stay with idf
+**Did:**
+- Plan marked approved, with the `no_std` rule for the three hardware-free crates. Step 1 started.
+
+## 10:20 Firmware step 1 done
+**User:** (continued from "stay with idf")
+**Asked:** Shall I go on with step 2, the shard ID format and the slot logic with their tests? And should I commit and push step 1? (answers pending)
+**Did:**
+- Added `firmware/` with a pinned `shell.nix`, the `watch` crate, the flash layout and `emulator.sh`. The program starts in the emulator with 365 KB of RAM free.
+- The emulator hung in ESP-IDF's analog calibration; fixed by giving it an eFuse image like a real chip's. `esp32-nimble` builds, and is left out until step 4.
+
+## 10:30 Step 1 approved, step 2 started
+**User:** looks good, commit and push
+**Did:**
+- Committed and pushed the firmware plan and step 1 to `main`. Shard ID layout approved; starting step 2.

@@ -5,7 +5,7 @@ that span several files. Details live in the sidecar beside each file (`<file>.m
 
 ## State (2027-01-01)
 
-Design files only. Nothing is ordered, printed or measured, and there is no firmware or app code.
+Design files only. Nothing is ordered, printed or measured, and there is no app code. The firmware only starts up so far.
 
 | Piece | State | Next |
 |---|---|---|
@@ -15,12 +15,13 @@ Design files only. Nothing is ordered, printed or measured, and there is no firm
 | `text-badge`, `oled-pair` shards | boards, caps and panel files done | order after the fit test |
 | `rfid` shard | board, cap and coil former approved | order files, after the fit test |
 | Android app, `app/app-plan.md` | plan only | message format |
-| Firmware | not started | choose ESP-IDF or Arduino |
+| Firmware, `firmware/firmware-plan.md` | ESP-IDF in Rust; step 1 done, an empty program runs in the emulator | step 2: shard ID and slot logic |
 
 Update this table when a piece changes state.
 
 ## Layout
 
+- `firmware/`: Cargo workspace for the watch, with its own `shell.nix`. `.embuild/` and `target/` are generated.
 - `hardware/watch/`: main board. `watch.kicad_sch` has the sheets `power`, `mcu`, `display`, `shard_slot` (full slot),
   `sensors` and `small_slots`, which uses `small_slot` four times.
 - `hardware/lib/`: shared symbols and footprints, registered in every project as `cyberwatch`.
@@ -82,6 +83,13 @@ kicad-cli pcb drc --severity-all --schematic-parity -o /tmp/drc.rpt hardware/wat
 
 The case scripts overwrite `hardware/case/out/`.
 
+Firmware, from `firmware/`. The first build downloads ESP-IDF; the emulator run must end with "EMULATOR result: OK":
+
+```sh
+nix-shell --run "fw-env -c 'cd watch && cargo build --release'"
+nix-shell --run "fw-env -c ./emulator.sh"
+```
+
 Expected with KiCad 10.0.9: 0 errors and 0 unconnected items everywhere, plus these known warnings. Look into anything new.
 
 | Project | ERC | DRC | Parity |
@@ -121,7 +129,7 @@ KiCad's checks miss vias inside solder pads and a missing paste layer in the exp
 - No copper, parts, battery or screws in the antenna strip (x < 73.5, y 79.3 to 124.7 in KiCad).
 - GPIO3, 45 and 46 stay unconnected. There are no spare GPIOs.
 
-### Firmware, once it exists
+### Firmware
 - All small slots off and isolated at start. The control chip (TCA9535) keeps its state when only the ESP32 restarts.
 - Before cutting a slot's power, disconnect its signals: raise `OE_N` and close the I2C branch on small slots, or set the
   pins to high impedance on the full slot.
@@ -142,5 +150,5 @@ KiCad's checks miss vias inside solder pads and a missing paste layer in the exp
 - Before replacing an approved design, copy it to `hardware/backups/<date>-<reason>/`.
 - New code files get a sidecar, and a sidecar changes together with its file. If the two disagree on an assertion, ask which is right.
 - Mark estimates and untested ideas as such, and date anything read from a web page or stock list.
-- There is no `shell.nix` yet. KiCad, FreeCAD and Konnect come from the user's own system setup.
+- `firmware/shell.nix` covers the firmware only. KiCad, FreeCAD and Konnect come from the user's own system setup.
 - The repo is public. Keep private details, credentials and absolute home paths out of files and session logs.
