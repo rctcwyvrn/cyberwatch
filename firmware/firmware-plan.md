@@ -32,7 +32,7 @@ is missing, we call ESP-IDF's C functions directly.
   clock and the full slot's card switch can wake it from both.
 
 ## Layout
-A Cargo workspace in `firmware/`. Code that needs no hardware is separate, so its tests run on a computer. Those four crates are
+A Cargo workspace in `firmware/`. Code that needs no hardware is separate, so its tests run on a computer. Those five crates are
 `no_std`, so they would also work with `esp-hal` if we ever switch; only `watch` depends on ESP-IDF.
 
 | Crate | Contents | Tested on |
@@ -41,6 +41,7 @@ A Cargo workspace in `firmware/`. Code that needs no hardware is separate, so it
 | `slot-logic` | Slot states, power budget, SPI turns: decides, touches no pins | computer |
 | `link` | Messages between watch and phone: Protocol Buffers (decided 2027-01-01), one definition for Rust and Kotlin | computer |
 | `remote` | What a phone may ask, the answers, and events; works on a `Watch` trait with a made-up watch for tests | computer |
+| `screens` | What the watch shows and what its buttons do; draws to pictures on a computer | computer |
 | `watch` | Pins, drivers, screens, Bluetooth, start-up | emulator, dev board, watch |
 
 Every file has one purpose and a sidecar. `firmware/shell.nix` holds the pinned tools.
@@ -56,12 +57,14 @@ One thread owns each shared thing; the others send it messages. No driver reache
 | `link` | Bluetooth, later Wi-Fi |
 | `main` | Buttons, settings, sleep, which screen is shown |
 
-`slots` and `sensors` share the internal I2C bus through a lock. If a shard hangs that bus, `slots` resets the I2C switch.
+`slots` and `sensors` share the internal I2C bus through a lock. If a shard hangs that bus, `slots` resets the I2C switch with
+GPIO39. That resets the touch chip too, so `sensors` sets touch up again afterwards.
 
 ## Start-up
 1. Full slot: power off, its six signal pins high impedance.
 2. Control chip: all four `OE_N` high and all `EN` low first, then make them outputs. This also cleans up after a restart of the
-   ESP32 alone, when the chip still holds its old state. Drive the unused P16. Reset the I2C switch.
+   ESP32 alone, when the chip still holds its old state. Drive the unused P16 and P17. Reset the I2C switch
+   (GPIO39) before all this, so that a hung shard cannot block the control chip.
 3. Turn off the clock chip's output signal, then start gauge, motion and touch.
 4. Display, then Bluetooth.
 5. Look for shards, one slot at a time.
@@ -112,6 +115,7 @@ The watch writes it with a console command over USB. The RFID shard allows writi
 4. **Bluetooth status service.** Request handling **done 2027-01-01**, with a made-up watch behind it. The radio part is written and compiles
    but has never run: that needs an ESP32-S3 development board.
 5. **Drivers and screens**, written against the datasheets; display and sensors can be tried as loose modules.
+   Plan: `screens-and-drivers-plan.md`.
 6. **On the watch:** the start-up and power-off order is measured before any shard is plugged in.
 
 Steps 1 to 3 need nothing bought.

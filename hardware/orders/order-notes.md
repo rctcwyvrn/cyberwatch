@@ -1,8 +1,8 @@
 # Order notes
 
-Status: files ready, **nothing ordered**. The five-slot watch, the 26 mm fit-test shard and the panel with the OLED and LED
-shards, exported 2026-12-31.
-`old-do-not-upload/` holds the one-slot watch and the 30 mm shard.
+Status: files ready, **nothing ordered**. The five-slot watch, exported 2027-01-02, and the 26 mm fit-test shard and the panel with the
+OLED and LED shards, exported 2026-12-31.
+`old-do-not-upload/` holds the one-slot watch, the 30 mm shard and the watch panel with the old I2C reset.
 
 ## Before ordering
 1. Print the front shell and one small cap; check the latch and the buttons.
@@ -15,7 +15,7 @@ shards, exported 2026-12-31.
 3. Check stock again.
 
 ## Watch board
-- Upload from `2026-12-31-watch-panel/`: `gerbers-watch-panel.zip`, `BOM-watch-panel.csv`, `CPL-watch-panel.csv`.
+- Upload from `2027-01-02-watch-panel/`: `gerbers-watch-panel.zip`, `BOM-watch-panel.csv`, `CPL-watch-panel.csv`.
 - 4 layers, 1.6 mm, all parts on the top side, 181 placements, 43 part lines.
 - Panel 78 x 94 mm with one 62 x 78 mm watch. Choose "Panel by Customer", 1 design, and keep JLCPCB from adding rails.
 - Service: JLCPCB **Standard** assembly, because ESP32-S3-MINI-1-N8 and BMI270 are "Standard Only" (read 2026-12-28).
@@ -44,6 +44,14 @@ shards, exported 2026-12-31.
   list the same 333 parts. Konnect says NOT READY only because a panel has no schematic to compare with.
 - Stock, lowest first: TPS61023DRLR 1,100; IS31FL3731 2,592 (2 per panel); AT24C02D 6,626; XL-0201SURC 33,020 (288 per panel).
 - Verdict: INCOMPLETE until the fit test is done and the rotations are checked in the preview.
+
+## Checks on 2027-01-02, watch panel only
+- Change: the I2C switch's reset (U11, R38) moved from U12 P17 to GPIO39. Two tracks added; the old connection and its two vias are gone.
+- Design check: 0 errors, 0 unconnected on the board and the panel. Case check: OK, printed parts unchanged.
+- Shapes compared with the 2026-12-31 export: mask, paste, silkscreen, outline and unplated holes are the same. Copper differs only by this
+  change and the ground fill round it; two plated holes fewer. `F_Paste` is present.
+- No part moved or changed, so the BOM, placement file and `pin1-reference.png` are copies of the 2026-12-31 ones (181 parts in both).
+- Exported with `kicad-cli`. Stock was not checked again.
 
 ## Checks on 2026-12-31
 - KiCad design check: 0 errors, 0 unconnected on the watch, the panel and the shard. Konnect pre-order check on the

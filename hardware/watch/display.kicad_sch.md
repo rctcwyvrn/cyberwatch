@@ -7,7 +7,8 @@ Connects the Waveshare 1.69" Touch LCD Module (240x280, ST7789V2 plus touch).
 - J3, JST GH 12-pin: 1 +3V3, 2 GND, 3 MOSI, 4 CLK, 5 CS, 6 DC, 7 RST, 8 BL,
   9 SDA, 10 SCL, 11 touch RST, 12 touch INT. This is the order of connector P1
   in Waveshare's schematic.
-- Signals come from the MCU sheet. Touch shares the internal I2C bus.
+- Signals come from the MCU sheet. Touch shares the internal I2C bus, and its reset line also
+  resets the I2C switch U11.
 
 ## Implementation
 - The cable must have GH plugs on both ends and connect pin 1 to pin 1. The one

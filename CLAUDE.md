@@ -88,14 +88,14 @@ Firmware, from `firmware/`. The first build downloads ESP-IDF; the emulator run 
 ```sh
 nix-shell --run "fw-env -c 'cd watch && cargo build --release'"
 nix-shell --run "fw-env -c ./emulator.sh"
-nix-shell --run "fw-env -c 'cargo test'"                      # link, remote, shard-id and slot-logic
+nix-shell --run "fw-env -c 'cargo test'"                      # all crates but watch; screens compares pictures
 ```
 
 Expected with KiCad 10.0.9: 0 errors and 0 unconnected items everywhere, plus these known warnings. Look into anything new.
 
 | Project | ERC | DRC | Parity |
 |---|---|---|---|
-| `watch` | 1 | 6 (silkscreen) | 10 |
+| `watch` | 1 | 6 (silkscreen) | 6 |
 | `fit-test` | 0 | 9 (library mismatch) | 10 |
 | `rfid` | 0 | 1 (silkscreen) | 14 |
 | `text-badge` | 0 | 0 | 1 |

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+
+  (lib (name "cyberwatch") (type "KiCad") (uri "${KIPRJMOD}/../lib/cyberwatch.pretty") (options "") (descr "")))

@@ -11,7 +11,7 @@ pull-ups for the internal I2C bus, and debug pads.
 - Small slots: `SMALL_CS_N` 10, `SMALL_MOSI` 11, `SMALL_SCK` 12, `SMALL_MISO` 13,
   `EXP_INT_N` 47. Infrared: `IR_TX` 26, `IR_RX` 41.
 - Display: `LCD_RST_N` 33, `LCD_CS_N` 34, `LCD_MOSI` 35, `LCD_CLK` 36,
-  `LCD_DC` 37, `LCD_BL` 38, `TOUCH_INT_N` 17, `TOUCH_RST_N` 39.
+  `LCD_DC` 37, `LCD_BL` 38, `TOUCH_INT_N` 17, `TOUCH_RST_N` 39 (also resets the I2C switch U11).
 - Internal I2C: `I2C_SDA` 8, `I2C_SCL` 9.
 - Sensors: `MOTION_INT` 18, `RTC_INT_N` 21.
 - Power: `CHG_STAT1` 42, `CHG_STAT2` 48. USB: `USB_DM` 19, `USB_DP` 20.
