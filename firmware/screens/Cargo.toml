@@ -1,0 +1,18 @@
+[package]
+name = "screens"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[dependencies]
+embedded-graphics = "0.8"
+heapless = "0.9"
+remote = { path = "../remote" }
+shard-id = { path = "../shard-id" }
+slot-logic = { path = "../slot-logic" }
+u8g2-fonts = "0.9"
+
+[dev-dependencies]
+# Without its window, which would need SDL: it only writes pictures.
+embedded-graphics-simulator = { version = "0.8", default-features = false }

@@ -109,3 +109,64 @@
 **Asked:** "Want me to commit step 4 and push it to `main` on the public GitHub repo, then write the step 5 plan for your review?" Answer: yes
 **Did:**
 - Committed and pushed step 4. Writing the plan for drivers and screens.
+- Draft plan in `firmware/screens-and-drivers-plan.md`. Found that the wearer sees the hanging watch upside down, so the picture has to turn.
+**Asked:** "Is the turning picture right: dark or a name badge while it hangs, and turned by 180 degrees for you when you lift it? And should I start with part 1, the screens as PNG pictures?" Answer: open
+
+## 13:30 What to order and print
+**User:** summarize stuff for me to order/print
+**Did:**
+- Summarised prints, board orders and bought parts from `order-notes.md` and the case plan, in the order they should happen. No files changed.
+
+## 13:45 Purchase plan
+**User:** write to a purchase-plan.md
+**Did:**
+- Wrote `hardware/orders/purchase-plan.md`: four stages with checkboxes for orders, prints and bought parts.
+
+## 14:00 Step 5 plan approved, part 1 starts
+**User:** yeah that sounds good
+**Did:**
+- Plan for screens and drivers approved, with the picture that turns. Starting the `screens` crate and its PNG pictures.
+- New crate `screens`: seven kinds of screen, button handling, 19 pictures and an overview in `firmware/screens/`; 15 tests. Waiting for review of the look.
+**Asked:** "Are you happy with the look, and while the watch hangs, should it show the name badge, stay dark, or let you choose in the settings?" Answer: open
+
+## 15:00 Screens approved, purchase plan
+**User:** looks good!
+**User:** make a purchase-plan.md doc when you have the chance, im going to make a jlcpcb order soon-ish
+**Did:**
+- Found while preparing the slot drivers: U11's reset hangs on the I2C bus it should free (TI datasheet checked). No driver code written yet.
+- `purchase-plan.md` already existed; added that only the fit-test boards are ready and the watch board is on hold.
+**Asked:** "Should I change the watch board so that GPIO39 resets U11, and export new order files?" Answer: open
+
+## 15:15 Change the watch board
+**User:** change the board
+**Did:**
+- Started: U11's reset moves from U12 P17 to `TOUCH_RST_N` (GPIO39). Old board copied to `hardware/backups/2027-01-01-before-mux-reset/`.
+- Schematic changed and checked: only U11 pin 3, R38 and U12 pin 20 differ. Path for the board found: one straight 5 mm track on the front. Waiting for the board editor to be opened.
+**Asked:** "Can you open the board editor from the KiCad window, run Update PCB from Schematic, and tell me when it is open?" Answer: open
+
+## 15:45 Duplicate #FLG04
+**User:** Error: Duplicate items #FLG04
+**Did:**
+- Two power flags share the name `#FLG04`, on the sensors and the small slots sheets; already so in the backup. The user renames one in the open schematic editor, because both editors are open now.
+
+## 15:55 Duplicate fixed
+**User:** editors should be closed, try again
+**Did:**
+- Renamed the flag on the small slots sheet to `#FLG05`; no duplicate names left. Next: the user updates the board from the schematic.
+
+## 00:35 R38 not found
+**User:** r38 not found?
+**Did:**
+- The saved board is right so far: only the three planned pins changed, and the via at U12 is gone. R38's label is hidden, which is why it cannot be seen or found.
+
+## 00:45 Board open
+**User:** via deleted, board is open in one kicad now
+**Did:**
+- Removing the old tracks and drawing the new one through Konnect.
+- Board changed, panel rebuilt, new order files in `hardware/orders/2027-01-02-watch-panel/`; the old ones are in `old-do-not-upload/`. Board 0 errors, case check OK, parts unchanged.
+**Asked:** "Do you approve the changed board, and should I commit and push everything since step 4 to `main`?" Answer: open
+
+## 01:00 Board approved
+**User:** yes
+**Did:**
+- Changed board approved; committed and pushed in two commits (board and orders, screens). Next: the badge setting and the slot drivers.

@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
-members = ["link", "remote", "shard-id", "slot-logic", "watch"]
-default-members = ["link", "remote", "shard-id", "slot-logic"]   # the crates whose tests run on a computer
+members = ["link", "remote", "screens", "shard-id", "slot-logic", "watch"]
+default-members = ["link", "remote", "screens", "shard-id", "slot-logic"]   # the crates whose tests run on a computer
 
 [profile.release]
 opt-level = "s"
